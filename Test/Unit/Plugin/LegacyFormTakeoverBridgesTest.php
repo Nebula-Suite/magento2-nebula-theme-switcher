@@ -158,8 +158,8 @@ class LegacyFormTakeoverBridgesTest extends TestCase
     public function testEveryFormTakeoverPluginIsBridged(): void
     {
         $code = dirname(__DIR__, 4);
-        $plugins = simplexml_load_file($code . '/Form/etc/adminhtml/di.xml');
-        $bridges = simplexml_load_file($code . '/ThemeSwitcher/etc/adminhtml/di.xml');
+        $plugins = simplexml_load_file($code . '/module-nebula-form/etc/adminhtml/di.xml');
+        $bridges = simplexml_load_file($code . '/magento2-nebula-theme-switcher/etc/adminhtml/di.xml');
         self::assertNotFalse($plugins);
         self::assertNotFalse($bridges);
 
@@ -177,13 +177,13 @@ class LegacyFormTakeoverBridgesTest extends TestCase
     public function testEveryCoreControllerPreferenceIsBridged(): void
     {
         $code = dirname(__DIR__, 4);
-        $bridges = simplexml_load_file($code . '/ThemeSwitcher/etc/adminhtml/di.xml');
+        $bridges = simplexml_load_file($code . '/magento2-nebula-theme-switcher/etc/adminhtml/di.xml');
         self::assertNotFalse($bridges);
         $bridged = array_map('strval', $bridges->xpath('//preference/@for') ?: []);
 
         $replacing = [];
         foreach (array_merge(glob($code . '/*/etc/di.xml') ?: [], glob($code . '/*/etc/adminhtml/di.xml') ?: []) as $file) {
-            if (str_contains($file, '/ThemeSwitcher/')) {
+            if (str_contains($file, '/magento2-nebula-theme-switcher/')) {
                 continue;
             }
             $xml = simplexml_load_file($file);
