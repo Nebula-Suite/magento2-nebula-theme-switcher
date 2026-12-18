@@ -18,7 +18,7 @@ $switcherStyle = <<<'STYLE'
         display: none;
     }
 
-    .siteation-nebula-sidebar-switcher__toggle {
+    .siteation-nebula-sidebar-switcher-toggle {
         display: flex;
         align-items: center;
         gap: 12px;
@@ -33,13 +33,13 @@ $switcherStyle = <<<'STYLE'
         box-sizing: border-box;
     }
 
-    .siteation-nebula-sidebar-switcher__toggle:hover {
+    .siteation-nebula-sidebar-switcher-toggle:hover {
         background: rgba(51, 65, 85, 0.46);
         border-color: rgba(148, 163, 184, 0.2);
         color: var(--nebula-sidebar-text-active, #ffffff);
     }
 
-    .siteation-nebula-sidebar-switcher__icon {
+    .siteation-nebula-sidebar-switcher-icon {
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -51,7 +51,7 @@ $switcherStyle = <<<'STYLE'
         flex-shrink: 0;
     }
 
-    .siteation-nebula-sidebar-switcher__meta {
+    .siteation-nebula-sidebar-switcher-meta {
         min-width: 0;
         flex: 1;
     }
@@ -65,7 +65,7 @@ $switcherStyle = <<<'STYLE'
      * `--nebula-sidebar-text-muted` is the token for exactly this surface and is already used by
      * the toggle two rules above. Measured 12.3:1.
      */
-    .siteation-nebula-sidebar-switcher__eyebrow {
+    .siteation-nebula-sidebar-switcher-eyebrow {
         display: block;
         margin: 0 0 2px;
         font-size: 10px;
@@ -76,7 +76,7 @@ $switcherStyle = <<<'STYLE'
         color: var(--nebula-sidebar-text-muted, #cbd5e1);
     }
 
-    .siteation-nebula-sidebar-switcher__current {
+    .siteation-nebula-sidebar-switcher-current {
         display: block;
         font-size: 14px;
         line-height: 18px;
@@ -87,17 +87,17 @@ $switcherStyle = <<<'STYLE'
         color: var(--nebula-sidebar-text-active, #ffffff);
     }
 
-    .siteation-nebula-sidebar-switcher__chevron {
+    .siteation-nebula-sidebar-switcher-chevron {
         color: var(--nebula-sidebar-text-muted, #cbd5e1);
         transition: transform 0.15s ease;
         flex-shrink: 0;
     }
 
-    .siteation-nebula-sidebar-switcher[open] .siteation-nebula-sidebar-switcher__chevron {
+    .siteation-nebula-sidebar-switcher[open] .siteation-nebula-sidebar-switcher-chevron {
         transform: rotate(180deg);
     }
 
-    .siteation-nebula-sidebar-switcher__panel {
+    .siteation-nebula-sidebar-switcher-panel {
         position: absolute;
         left: 12px;
         right: 12px;
@@ -111,7 +111,7 @@ $switcherStyle = <<<'STYLE'
         backdrop-filter: blur(8px);
     }
 
-    .siteation-nebula-sidebar-switcher__hint {
+    .siteation-nebula-sidebar-switcher-hint {
         margin: 0;
         padding: 6px 8px 8px;
         font-size: 12px;
@@ -119,11 +119,11 @@ $switcherStyle = <<<'STYLE'
         color: var(--nebula-sidebar-text-muted, #cbd5e1);
     }
 
-    .siteation-nebula-sidebar-switcher__form {
+    .siteation-nebula-sidebar-switcher-form {
         margin: 0;
     }
 
-    .siteation-nebula-sidebar-switcher__option {
+    .siteation-nebula-sidebar-switcher-option {
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -139,29 +139,29 @@ $switcherStyle = <<<'STYLE'
         transition: background-color 0.12s ease, color 0.12s ease;
     }
 
-    .siteation-nebula-sidebar-switcher__option:hover,
-    .siteation-nebula-sidebar-switcher__option:focus {
+    .siteation-nebula-sidebar-switcher-option:hover,
+    .siteation-nebula-sidebar-switcher-option:focus {
         background: rgba(51, 65, 85, 0.72);
         outline: none;
     }
 
-    .siteation-nebula-sidebar-switcher__option-label {
+    .siteation-nebula-sidebar-switcher-option-label {
         font-size: 14px;
         line-height: 18px;
         font-weight: 600;
     }
 
-    body.sidebar-collapsed .siteation-theme-switcher--nebula {
+    body.sidebar-collapsed .siteation-theme-switcher-nebula {
         padding-left: 4px;
         padding-right: 4px;
     }
 
-    body.sidebar-collapsed .siteation-nebula-sidebar-switcher__toggle {
+    body.sidebar-collapsed .siteation-nebula-sidebar-switcher-toggle {
         justify-content: center;
         padding: 10px 0;
     }
 
-    body.sidebar-collapsed .siteation-nebula-sidebar-switcher__panel {
+    body.sidebar-collapsed .siteation-nebula-sidebar-switcher-panel {
         left: calc(100% + 8px);
         right: auto;
         bottom: 0;
@@ -170,22 +170,22 @@ $switcherStyle = <<<'STYLE'
 
     /* The Magento rail is too narrow for the label, so the switcher is its icon in both rail
        states. The rail sidebar clips horizontal overflow, so the panel is fixed beside it. */
-    .nebula-sidebar:has(.nebula-rail) .siteation-theme-switcher--nebula {
+    .nebula-sidebar:has(.nebula-rail) .siteation-theme-switcher-nebula {
         padding-left: 4px;
         padding-right: 4px;
     }
 
-    .nebula-sidebar:has(.nebula-rail) .siteation-nebula-sidebar-switcher__toggle {
+    .nebula-sidebar:has(.nebula-rail) .siteation-nebula-sidebar-switcher-toggle {
         justify-content: center;
         padding: 10px 0;
     }
 
-    .nebula-sidebar:has(.nebula-rail) .siteation-nebula-sidebar-switcher__meta,
-    .nebula-sidebar:has(.nebula-rail) .siteation-nebula-sidebar-switcher__chevron {
+    .nebula-sidebar:has(.nebula-rail) .siteation-nebula-sidebar-switcher-meta,
+    .nebula-sidebar:has(.nebula-rail) .siteation-nebula-sidebar-switcher-chevron {
         display: none;
     }
 
-    .nebula-sidebar:has(.nebula-rail) .siteation-nebula-sidebar-switcher__panel {
+    .nebula-sidebar:has(.nebula-rail) .siteation-nebula-sidebar-switcher-panel {
         position: fixed;
         left: calc(var(--nebula-rail-width) + 8px);
         right: auto;
@@ -193,11 +193,11 @@ $switcherStyle = <<<'STYLE'
         width: 220px;
     }
 
-    body.sidebar-collapsed .nebula-sidebar:has(.nebula-rail) .siteation-nebula-sidebar-switcher__panel {
+    body.sidebar-collapsed .nebula-sidebar:has(.nebula-rail) .siteation-nebula-sidebar-switcher-panel {
         left: calc(var(--nebula-sidebar-collapsed-width) + 8px);
     }
 
-    .siteation-theme-switcher-loading--nebula {
+    .siteation-theme-switcher-loading-nebula {
         align-items: center;
         background: rgba(2, 6, 23, 0.52);
         display: none;
@@ -207,11 +207,11 @@ $switcherStyle = <<<'STYLE'
         z-index: 9999;
     }
 
-    .siteation-theme-switcher-loading--nebula.is-active {
+    .siteation-theme-switcher-loading-nebula.is-active {
         display: flex;
     }
 
-    .siteation-theme-switcher-loading--nebula .siteation-theme-switcher-loading__dialog {
+    .siteation-theme-switcher-loading-nebula .siteation-theme-switcher-loading-dialog {
         align-items: center;
         background: rgba(15, 23, 42, 0.98);
         border: 1px solid rgba(148, 163, 184, 0.22);
@@ -225,7 +225,7 @@ $switcherStyle = <<<'STYLE'
         text-align: center;
     }
 
-    .siteation-theme-switcher-loading--nebula .siteation-theme-switcher-loading__spinner {
+    .siteation-theme-switcher-loading-nebula .siteation-theme-switcher-loading-spinner {
         animation: siteation-nebula-theme-switcher-spin 0.8s linear infinite;
         border: 3px solid rgba(148, 163, 184, 0.25);
         border-top-color: #c7d2fe;
@@ -234,7 +234,7 @@ $switcherStyle = <<<'STYLE'
         width: 2.8rem;
     }
 
-    .siteation-theme-switcher-loading--nebula .siteation-theme-switcher-loading__text {
+    .siteation-theme-switcher-loading-nebula .siteation-theme-switcher-loading-text {
         color: #ffffff;
         font-size: 1.4rem;
         font-weight: 600;
@@ -250,7 +250,7 @@ STYLE;
 ?>
 <?= /* @noEscape */ $secureRenderer->renderTag('style', [], $switcherStyle, false) ?>
 <div
-    class="siteation-theme-switcher siteation-theme-switcher--nebula pt-2"
+    class="siteation-theme-switcher siteation-theme-switcher-nebula pt-2"
 >
     <details class="siteation-nebula-sidebar-switcher">
         <?php /* In the collapsed rail this expands the sidebar first, which is the rule every
@@ -261,10 +261,10 @@ STYLE;
                  point: this is the one icon in the rail that does not say what it is.
                  The Magento rail shows the switcher as an icon in both states, so expanding it
                  would only move the menu under the pointer; the panel opens in place there. */ ?>
-        <summary class="siteation-nebula-sidebar-switcher__toggle"
+        <summary class="siteation-nebula-sidebar-switcher-toggle"
                  @click="$store.nebula?.sidebarCollapsed && !$el.closest('.nebula-sidebar:has(.nebula-rail)') && $store.nebula.toggleSidebar()"
                  title="<?= $escaper->escapeHtmlAttr(__('Switch admin theme')) ?>">
-            <span class="siteation-nebula-sidebar-switcher__icon" aria-hidden="true">
+            <span class="siteation-nebula-sidebar-switcher-icon" aria-hidden="true">
                 <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M12 3a9 9 0 0 0-9 9c0 4.97 4.03 9 9 9 1.83 0 2.96-.9 2.96-2.28 0-.53-.2-1.03-.55-1.41a2.07 2.07 0 0 1-.55-1.41c0-1.1.88-1.99 1.98-1.99h2.34A2.81 2.81 0 0 0 21 11.1 8.1 8.1 0 0 0 12 3Z"/>
                     <path d="M7.5 12h.01"/>
@@ -272,51 +272,51 @@ STYLE;
                     <path d="M16.5 12h.01"/>
                 </svg>
             </span>
-            <span class="siteation-nebula-sidebar-switcher__meta nebula-sidebar-footer-text">
-                <span class="siteation-nebula-sidebar-switcher__eyebrow"><?= $escaper->escapeHtml(__('Admin theme')) ?></span>
-                <span class="siteation-nebula-sidebar-switcher__current"><?= $escaper->escapeHtml($currentTheme['title']) ?></span>
+            <span class="siteation-nebula-sidebar-switcher-meta nebula-sidebar-footer-text">
+                <span class="siteation-nebula-sidebar-switcher-eyebrow"><?= $escaper->escapeHtml(__('Admin theme')) ?></span>
+                <span class="siteation-nebula-sidebar-switcher-current"><?= $escaper->escapeHtml($currentTheme['title']) ?></span>
             </span>
-            <span class="siteation-nebula-sidebar-switcher__chevron nebula-sidebar-footer-text" aria-hidden="true">
+            <span class="siteation-nebula-sidebar-switcher-chevron nebula-sidebar-footer-text" aria-hidden="true">
                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="6 9 12 15 18 9"/>
                 </svg>
             </span>
         </summary>
 
-        <div class="siteation-nebula-sidebar-switcher__panel">
-            <p class="siteation-nebula-sidebar-switcher__hint"><?= $escaper->escapeHtml(__('Switch admin interface')) ?></p>
+        <div class="siteation-nebula-sidebar-switcher-panel">
+            <p class="siteation-nebula-sidebar-switcher-hint"><?= $escaper->escapeHtml(__('Switch admin interface')) ?></p>
             <?php foreach ($otherThemes as $theme) : ?>
-                <form class="siteation-nebula-sidebar-switcher__form" action="<?= $escaper->escapeUrl($switchUrl) ?>" method="post">
+                <form class="siteation-nebula-sidebar-switcher-form" action="<?= $escaper->escapeUrl($switchUrl) ?>" method="post">
                     <input type="hidden" name="theme" value="<?= $escaper->escapeHtmlAttr($theme['code']) ?>">
                     <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($block->getFormKey()) ?>">
                     <?php // The theme code is the tooltip, not a second column: it only matters
                           // when two themes share a display name, and as a column it was the widest
                           // thing in a 180px panel and wrapped every label onto three lines.?>
                     <button type="submit"
-                            class="siteation-nebula-sidebar-switcher__option"
+                            class="siteation-nebula-sidebar-switcher-option"
                             title="<?= $escaper->escapeHtmlAttr($theme['code']) ?>">
-                        <span class="siteation-nebula-sidebar-switcher__option-label"><?= $escaper->escapeHtml($block->getThemeLabel($theme)) ?></span>
+                        <span class="siteation-nebula-sidebar-switcher-option-label"><?= $escaper->escapeHtml($block->getThemeLabel($theme)) ?></span>
                     </button>
                 </form>
             <?php endforeach; ?>
         </div>
     </details>
 
-    <div class="siteation-theme-switcher-loading siteation-theme-switcher-loading--nebula" aria-hidden="true">
-        <div class="siteation-theme-switcher-loading__dialog" role="alertdialog" aria-live="assertive">
-            <div class="siteation-theme-switcher-loading__spinner" aria-hidden="true"></div>
-            <div class="siteation-theme-switcher-loading__text"><?= $escaper->escapeHtml(__('Switching admin theme…')) ?></div>
+    <div class="siteation-theme-switcher-loading siteation-theme-switcher-loading-nebula" aria-hidden="true">
+        <div class="siteation-theme-switcher-loading-dialog" role="alertdialog" aria-live="assertive">
+            <div class="siteation-theme-switcher-loading-spinner" aria-hidden="true"></div>
+            <div class="siteation-theme-switcher-loading-text"><?= $escaper->escapeHtml(__('Switching admin theme…')) ?></div>
         </div>
     </div>
 </div>
 <script>
     (function () {
-        const loading = document.querySelector('.siteation-theme-switcher-loading--nebula');
+        const loading = document.querySelector('.siteation-theme-switcher-loading-nebula');
         if (!loading) {
             return;
         }
 
-        document.querySelectorAll('.siteation-nebula-sidebar-switcher__form').forEach(function (form) {
+        document.querySelectorAll('.siteation-nebula-sidebar-switcher-form').forEach(function (form) {
             form.addEventListener('submit', function () {
                 loading.classList.add('is-active');
                 loading.setAttribute('aria-hidden', 'false');

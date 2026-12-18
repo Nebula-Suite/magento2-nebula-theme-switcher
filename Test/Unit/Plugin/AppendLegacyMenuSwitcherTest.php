@@ -26,7 +26,7 @@ class AppendLegacyMenuSwitcherTest extends TestCase
     /** What another module appends to the menu block after this plugin's anchors. */
     private const FOREIGN_TAIL = "\n<script>console.log('not ours');</script>\n";
 
-    private const LEGACY_MENU = '<nav class="admin__menu"><ul class="menu"><li>Sales'
+    private const LEGACY_MENU = '<nav class="legacy-menu"><ul class="menu"><li>Sales'
         . '<div><ul><li>Orders</li></ul></div></li></ul></nav>';
 
     private const NEBULA_VERSION_LINE = '<div class="px-3 pt-2 pb-1 nebula-menu-text">'
@@ -115,7 +115,7 @@ class AppendLegacyMenuSwitcherTest extends TestCase
     {
         return [
             'legacy markup with no nav' => [false, '<ul class="menu"><li>Sales</li></ul>'],
-            'legacy markup with no list' => [false, '<nav class="admin__menu">Sales</nav>'],
+            'legacy markup with no list' => [false, '<nav class="legacy-menu">Sales</nav>'],
             'nebula markup with no footer' => [true, '<div class="nebula-sidebar">Sales</div>'],
         ];
     }

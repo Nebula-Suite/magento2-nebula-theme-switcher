@@ -5,8 +5,8 @@ declare(strict_types=1);
 $activeThemeCode = $currentTheme['code'];
 $isMageOsTheme = $activeThemeCode === 'MageOS/m137-admin-theme';
 $variantClass = $isMageOsTheme
-    ? 'siteation-admin-theme-switcher--mageos'
-    : 'siteation-admin-theme-switcher--magento';
+    ? 'siteation-admin-theme-switcher-mageos'
+    : 'siteation-admin-theme-switcher-magento';
 
 $panelId = 'siteation-theme-switcher-' . strtolower((string) preg_replace('/[^a-z0-9]+/i', '-', $activeThemeCode));
 $toggleId = $panelId . '-toggle';
@@ -32,7 +32,7 @@ $switcherStyle = <<<'STYLE'
         overflow: visible;
     }
 
-    .siteation-admin-theme-switcher__toggle {
+    .siteation-admin-theme-switcher-toggle {
         box-sizing: border-box;
         color: var(--siteation-switcher-toggle-color);
         cursor: pointer;
@@ -49,24 +49,24 @@ $switcherStyle = <<<'STYLE'
         z-index: 700;
     }
 
-    .siteation-admin-theme-switcher__toggle::before {
+    .siteation-admin-theme-switcher-toggle::before {
         content: none !important;
         display: none !important;
     }
 
-    .siteation-admin-theme-switcher__toggle:hover,
-    .siteation-admin-theme-switcher.is-open > .siteation-admin-theme-switcher__toggle {
+    .siteation-admin-theme-switcher-toggle:hover,
+    .siteation-admin-theme-switcher.is-open > .siteation-admin-theme-switcher-toggle {
         background: var(--siteation-switcher-toggle-active-background);
         color: var(--siteation-switcher-toggle-active-color);
         text-decoration: none;
     }
 
-    .siteation-admin-theme-switcher__toggle:focus,
-    .siteation-admin-theme-switcher__toggle:focus-visible {
+    .siteation-admin-theme-switcher-toggle:focus,
+    .siteation-admin-theme-switcher-toggle:focus-visible {
         outline: none;
     }
 
-    .siteation-admin-theme-switcher__icon {
+    .siteation-admin-theme-switcher-icon {
         color: inherit;
         display: block;
         height: var(--siteation-switcher-icon-size);
@@ -76,13 +76,13 @@ $switcherStyle = <<<'STYLE'
         z-index: 1;
     }
 
-    .siteation-admin-theme-switcher__icon svg {
+    .siteation-admin-theme-switcher-icon svg {
         display: block;
         height: 100%;
         width: 100%;
     }
 
-    .siteation-admin-theme-switcher__label {
+    .siteation-admin-theme-switcher-label {
         color: inherit;
         display: block;
         font-size: var(--siteation-switcher-label-size);
@@ -98,7 +98,12 @@ $switcherStyle = <<<'STYLE'
         z-index: 1;
     }
 
-    .siteation-admin-theme-switcher__panel.admin__action-dropdown-menu {
+    .siteation-admin-theme-switcher-panel {
+        background: #fff;
+        border: 1px solid var(--siteation-switcher-panel-divider);
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+        position: absolute;
+        text-align: left;
         bottom: var(--siteation-switcher-panel-bottom);
         display: none;
         left: calc(100% + var(--siteation-switcher-panel-offset));
@@ -112,16 +117,16 @@ $switcherStyle = <<<'STYLE'
         z-index: 1000;
     }
 
-    .siteation-admin-theme-switcher.is-open .siteation-admin-theme-switcher__panel {
+    .siteation-admin-theme-switcher.is-open .siteation-admin-theme-switcher-panel {
         display: block;
     }
 
-    .siteation-admin-theme-switcher__panel-header {
+    .siteation-admin-theme-switcher-panel-header {
         border-bottom: 1px solid var(--siteation-switcher-panel-divider);
         padding: 1.2rem 1.4rem 1rem;
     }
 
-    .siteation-admin-theme-switcher__panel-eyebrow {
+    .siteation-admin-theme-switcher-panel-eyebrow {
         color: var(--siteation-switcher-panel-muted);
         display: block;
         font-size: 1.1rem;
@@ -132,7 +137,7 @@ $switcherStyle = <<<'STYLE'
         text-transform: uppercase;
     }
 
-    .siteation-admin-theme-switcher__panel-title {
+    .siteation-admin-theme-switcher-panel-title {
         color: var(--siteation-switcher-panel-title);
         display: block;
         font-size: 1.4rem;
@@ -140,7 +145,7 @@ $switcherStyle = <<<'STYLE'
         line-height: 1.35;
     }
 
-    .siteation-admin-theme-switcher__panel-code {
+    .siteation-admin-theme-switcher-panel-code {
         color: var(--siteation-switcher-panel-muted);
         display: block;
         font-size: 1.2rem;
@@ -148,22 +153,22 @@ $switcherStyle = <<<'STYLE'
         margin-top: 0.25rem;
     }
 
-    .siteation-admin-theme-switcher__options {
+    .siteation-admin-theme-switcher-options {
         list-style: none;
         margin: 0;
         padding: 0.4rem 0;
     }
 
-    .siteation-admin-theme-switcher__options > li {
+    .siteation-admin-theme-switcher-options > li {
         margin: 0;
         padding: 0;
     }
 
-    .siteation-admin-theme-switcher__form {
+    .siteation-admin-theme-switcher-form {
         margin: 0;
     }
 
-    .siteation-admin-theme-switcher__option.action-menu-item {
+    .siteation-admin-theme-switcher-option.action-menu-item {
         appearance: none;
         background: transparent;
         border: 0;
@@ -179,28 +184,28 @@ $switcherStyle = <<<'STYLE'
         width: 100%;
     }
 
-    .siteation-admin-theme-switcher__options > li:hover .siteation-admin-theme-switcher__option,
-    .siteation-admin-theme-switcher__option.action-menu-item:focus,
-    .siteation-admin-theme-switcher__option.action-menu-item:focus-visible {
+    .siteation-admin-theme-switcher-options > li:hover .siteation-admin-theme-switcher-option,
+    .siteation-admin-theme-switcher-option.action-menu-item:focus,
+    .siteation-admin-theme-switcher-option.action-menu-item:focus-visible {
         background: var(--siteation-switcher-option-hover-background);
         outline: none;
     }
 
-    .siteation-admin-theme-switcher__option-meta {
+    .siteation-admin-theme-switcher-option-meta {
         align-items: center;
         display: flex;
         gap: 1rem;
         justify-content: space-between;
     }
 
-    .siteation-admin-theme-switcher__option-label {
+    .siteation-admin-theme-switcher-option-label {
         display: block;
         font-size: 1.35rem;
         font-weight: 500;
         line-height: 1.4;
     }
 
-    .siteation-admin-theme-switcher__option-code {
+    .siteation-admin-theme-switcher-option-code {
         color: var(--siteation-switcher-option-muted);
         display: block;
         font-size: 1.15rem;
@@ -208,7 +213,7 @@ $switcherStyle = <<<'STYLE'
         white-space: nowrap;
     }
 
-    .siteation-admin-theme-switcher--magento {
+    .siteation-admin-theme-switcher-magento {
         --siteation-switcher-toggle-color: #aaa6a0;
         --siteation-switcher-toggle-active-color: #f7f3eb;
         --siteation-switcher-toggle-active-background: #4a4542;
@@ -231,7 +236,7 @@ $switcherStyle = <<<'STYLE'
         --siteation-switcher-option-hover-background: #e9e9e9;
     }
 
-    .siteation-admin-theme-switcher--mageos {
+    .siteation-admin-theme-switcher-mageos {
         --siteation-switcher-toggle-color: #344054;
         --siteation-switcher-toggle-active-color: #101828;
         --siteation-switcher-toggle-active-background: #eaecf0;
@@ -268,7 +273,7 @@ $switcherStyle = <<<'STYLE'
         display: flex;
     }
 
-    .siteation-theme-switcher-loading__dialog {
+    .siteation-theme-switcher-loading-dialog {
         align-items: center;
         background: #ffffff;
         border-radius: 16px;
@@ -281,7 +286,7 @@ $switcherStyle = <<<'STYLE'
         text-align: center;
     }
 
-    .siteation-theme-switcher-loading__spinner {
+    .siteation-theme-switcher-loading-spinner {
         animation: siteation-admin-theme-switcher-spin 0.8s linear infinite;
         border: 3px solid rgba(148, 163, 184, 0.28);
         border-top-color: #2563eb;
@@ -290,7 +295,7 @@ $switcherStyle = <<<'STYLE'
         width: 2.8rem;
     }
 
-    .siteation-theme-switcher-loading__text {
+    .siteation-theme-switcher-loading-text {
         color: #111827;
         font-size: 1.4rem;
         font-weight: 600;
@@ -312,13 +317,13 @@ STYLE;
     <a
         href="#"
         id="<?= $escaper->escapeHtmlAttr($toggleId) ?>"
-        class="siteation-admin-theme-switcher__toggle"
+        class="siteation-admin-theme-switcher-toggle"
         title="<?= $escaper->escapeHtmlAttr(__('Switch admin theme')) ?>"
         aria-haspopup="true"
         aria-expanded="false"
         aria-controls="<?= $escaper->escapeHtmlAttr($panelId) ?>"
     >
-        <span class="siteation-admin-theme-switcher__icon" aria-hidden="true">
+        <span class="siteation-admin-theme-switcher-icon" aria-hidden="true">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 3a9 9 0 0 0-9 9c0 4.97 4.03 9 9 9 1.83 0 2.96-.9 2.96-2.28 0-.53-.2-1.03-.55-1.41a2.07 2.07 0 0 1-.55-1.41c0-1.1.88-1.99 1.98-1.99h2.34A2.81 2.81 0 0 0 21 11.1 8.1 8.1 0 0 0 12 3Z"/>
                 <path d="M7.5 12h.01"/>
@@ -326,26 +331,26 @@ STYLE;
                 <path d="M16.5 12h.01"/>
             </svg>
         </span>
-        <span class="siteation-admin-theme-switcher__label"><?= $escaper->escapeHtml(__('Theme')) ?></span>
+        <span class="siteation-admin-theme-switcher-label"><?= $escaper->escapeHtml(__('Theme')) ?></span>
     </a>
 
-    <div id="<?= $escaper->escapeHtmlAttr($panelId) ?>" class="siteation-admin-theme-switcher__panel admin__action-dropdown-menu" role="menu" aria-labelledby="<?= $escaper->escapeHtmlAttr($toggleId) ?>">
-        <div class="siteation-admin-theme-switcher__panel-header">
-            <span class="siteation-admin-theme-switcher__panel-eyebrow"><?= $escaper->escapeHtml(__('Current theme')) ?></span>
-            <span class="siteation-admin-theme-switcher__panel-title"><?= $escaper->escapeHtml($currentTheme['title']) ?></span>
-            <span class="siteation-admin-theme-switcher__panel-code"><?= $escaper->escapeHtml(basename($currentTheme['code'])) ?></span>
+    <div id="<?= $escaper->escapeHtmlAttr($panelId) ?>" class="siteation-admin-theme-switcher-panel" role="menu" aria-labelledby="<?= $escaper->escapeHtmlAttr($toggleId) ?>">
+        <div class="siteation-admin-theme-switcher-panel-header">
+            <span class="siteation-admin-theme-switcher-panel-eyebrow"><?= $escaper->escapeHtml(__('Current theme')) ?></span>
+            <span class="siteation-admin-theme-switcher-panel-title"><?= $escaper->escapeHtml($currentTheme['title']) ?></span>
+            <span class="siteation-admin-theme-switcher-panel-code"><?= $escaper->escapeHtml(basename($currentTheme['code'])) ?></span>
         </div>
 
-        <ul class="siteation-admin-theme-switcher__options">
+        <ul class="siteation-admin-theme-switcher-options">
             <?php foreach ($otherThemes as $theme) : ?>
                 <li>
-                    <form class="siteation-admin-theme-switcher__form" action="<?= $escaper->escapeUrl($switchUrl) ?>" method="post">
+                    <form class="siteation-admin-theme-switcher-form" action="<?= $escaper->escapeUrl($switchUrl) ?>" method="post">
                         <input type="hidden" name="theme" value="<?= $escaper->escapeHtmlAttr($theme['code']) ?>">
                         <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($block->getFormKey()) ?>">
-                        <button type="submit" class="siteation-admin-theme-switcher__option action-menu-item" role="menuitem">
-                            <span class="siteation-admin-theme-switcher__option-meta">
-                                <span class="siteation-admin-theme-switcher__option-label"><?= $escaper->escapeHtml($block->getThemeLabel($theme)) ?></span>
-                                <span class="siteation-admin-theme-switcher__option-code"><?= $escaper->escapeHtml(basename($theme['code'])) ?></span>
+                        <button type="submit" class="siteation-admin-theme-switcher-option action-menu-item" role="menuitem">
+                            <span class="siteation-admin-theme-switcher-option-meta">
+                                <span class="siteation-admin-theme-switcher-option-label"><?= $escaper->escapeHtml($block->getThemeLabel($theme)) ?></span>
+                                <span class="siteation-admin-theme-switcher-option-code"><?= $escaper->escapeHtml(basename($theme['code'])) ?></span>
                             </span>
                         </button>
                     </form>
@@ -355,9 +360,9 @@ STYLE;
     </div>
 
     <div class="siteation-theme-switcher-loading" aria-hidden="true">
-        <div class="siteation-theme-switcher-loading__dialog" role="alertdialog" aria-live="assertive">
-            <div class="siteation-theme-switcher-loading__spinner" aria-hidden="true"></div>
-            <div class="siteation-theme-switcher-loading__text"><?= $escaper->escapeHtml(__('Switching admin theme…')) ?></div>
+        <div class="siteation-theme-switcher-loading-dialog" role="alertdialog" aria-live="assertive">
+            <div class="siteation-theme-switcher-loading-spinner" aria-hidden="true"></div>
+            <div class="siteation-theme-switcher-loading-text"><?= $escaper->escapeHtml(__('Switching admin theme…')) ?></div>
         </div>
     </div>
 </li>
@@ -373,7 +378,7 @@ STYLE;
         const closeAll = function () {
             document.querySelectorAll('.siteation-admin-theme-switcher.is-open').forEach(function (openItem) {
                 openItem.classList.remove('is-open');
-                const openToggle = openItem.querySelector('.siteation-admin-theme-switcher__toggle');
+                const openToggle = openItem.querySelector('.siteation-admin-theme-switcher-toggle');
                 if (openToggle) {
                     openToggle.setAttribute('aria-expanded', 'false');
                 }
@@ -397,7 +402,7 @@ STYLE;
             }
         });
 
-        item.querySelectorAll('.siteation-admin-theme-switcher__form').forEach(function (form) {
+        item.querySelectorAll('.siteation-admin-theme-switcher-form').forEach(function (form) {
             form.addEventListener('submit', function () {
                 closeAll();
                 loading.classList.add('is-active');
